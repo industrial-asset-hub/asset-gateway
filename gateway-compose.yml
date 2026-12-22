@@ -7,8 +7,8 @@
 services:
   auth-proxy-agent:
     restart: always
-    image: 'ghcr.io/industrial-asset-hub/iah/auth-proxy-agent:1.7.6@sha256:9f34622f81f0fbb490f5dcf340db4c4c959a9f473445108020debdbde9e3ab59'
-    command: ["-gateway-version=1.7.6", "-root-ca-path=/certs/", "-partner-app-proxy=ams-authproxy-agent.cdm-proxy-redirect.", "-grpc-registry-address=grpc-server-registry:50051"]
+    image: 'ghcr.io/industrial-asset-hub/iah/auth-proxy-agent:1.7.7@sha256:865f8be398e0be0abca5d1f0fc64b4db92b0cf4044cac1ef53a85ba7ffb42af7'
+    command: ["-gateway-version=1.7.7", "-root-ca-path=/certs/", "-partner-app-proxy=ams-authproxy-agent.cdm-proxy-redirect.", "-grpc-registry-address=grpc-server-registry:50051"]
     networks:
       - 01-cdm
       - cdm-proxy-redirect
@@ -25,7 +25,7 @@ services:
 
   wfx-agent:
     restart: always
-    image: 'ghcr.io/industrial-asset-hub/iah/wfx-agent:1.7.6@sha256:c89ceddec373bb1ca5658041b6283200146716c2f8a963119a62f58d9ace4e4e'
+    image: 'ghcr.io/industrial-asset-hub/iah/wfx-agent:1.7.7@sha256:1b2903b99ccdb9df7926779fa6485663f2acc76e5fc4ba85d3dd50d7bbb121c1'
     environment:
       - PORT=8060
       - AGENT_POLLING_INTERVAL=10
@@ -40,7 +40,7 @@ services:
 
   discovery-agent:
     restart: always
-    image: 'ghcr.io/industrial-asset-hub/iah/discovery-agent:1.7.6@sha256:9ef1d39764e08eca10810cd2c7bb42934f4beeb7c32a5bee77ea4b5d71677446'
+    image: 'ghcr.io/industrial-asset-hub/iah/discovery-agent:1.7.7@sha256:da392e8b900d9b7129d79216d02a0cf1c444882da3e3c4a4149b8b42913748c5'
     command: ["-wfx-service=wfx-agent:8060", "-inventory-api-service-address=auth-proxy-agent/inventory/", "-grpc-server-registry=grpc-server-registry:50051", "-credential-storage-api-service-address=auth-proxy-agent/credentials", "-gateway-network-provisioner-address=host.docker.internal:18080/network"]
     networks:
       - 01-cdm
@@ -53,7 +53,7 @@ services:
 
   remote-access-agent:
     restart: always
-    image: 'ghcr.io/industrial-asset-hub/iah/remote-access-agent:1.7.6@sha256:54b8e9dc5d2de766171d8a083e7720c8384af3f6fa0c6208f9c24ee5b1103726'
+    image: 'ghcr.io/industrial-asset-hub/iah/remote-access-agent:1.7.7@sha256:ea7d2eb910b62d6659b2b49ed27851ea424859cebb7e4eb06424dc965594c278'
     command: ["-wfx-handler=wfx-agent:8060", "-remote-access-service-address=auth-proxy-agent/remote-access", "-max-retry-count=4"]
     networks:
       - 01-cdm
@@ -64,7 +64,7 @@ services:
 
   grpc-server-registry:
     restart: always
-    image: 'ghcr.io/industrial-asset-hub/iah/grpc-server-registry:1.7.6@sha256:f21f3de4865afaabaa4e773032c488bb74fc7d91a0244c37c2e098c4ba6dbbf6'
+    image: 'ghcr.io/industrial-asset-hub/iah/grpc-server-registry:1.7.7@sha256:ff90f683cfb04e73c02666bb22c462103b2cb25ac10ce71895432d3bcb14963b'
     networks:
       - 01-cdm
     ports:
@@ -72,7 +72,7 @@ services:
 
   default-ip-scanner:
     restart: always
-    image: 'ghcr.io/industrial-asset-hub/iah/generic-asset-scanner:1.7.6@sha256:e60dc6e2c107dea7cf5f83cb43770570f7eb5f382f78bfe30012f67a3e05f219'
+    image: 'ghcr.io/industrial-asset-hub/iah/generic-asset-scanner:1.7.7@sha256:c6174ab309e379f7bdc8f81415ce6f95cb5c457aa1928d1c6a61b8b351a71ac8'
     network_mode: host
     cap_add:
       - SYS_ADMIN
@@ -88,7 +88,7 @@ services:
       - '-grpc-registry-address=localhost:50051'
 
   native-os-al:
-      image: 'ghcr.io/industrial-asset-hub/iah/native-os-al:1.7.6@sha256:95a68a4293726b0eec38951f9cd3551aced08fa7ea7c112b2331d4a93a750691'
+      image: 'ghcr.io/industrial-asset-hub/iah/native-os-al:1.7.7@sha256:444dd21ec4adad22fb4bde800057a906c9e0cf722c3a8e46b59b405ae7018a7b'
       volumes:
         - cdm-cfg:/shared-cfg/:ro
       networks:
@@ -110,7 +110,7 @@ services:
 
   gateway-network-provisioner:
       restart: always
-      image: 'ghcr.io/industrial-asset-hub/iah/gateway-network-provisioner:1.7.6@sha256:e11a7ba57b4e293c04309eca61926ddde60b2e129d20ce0bce35743a14905054'
+      image: 'ghcr.io/industrial-asset-hub/iah/gateway-network-provisioner:1.7.7@sha256:4f6ee8910f4f343ee22870d4ea028146cb8214fd0b7e8ca3117c24d15ae90e40'
       network_mode: host  # HTTP REST API available on host port 18080
       cap_add:
         - NET_ADMIN
